@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  
+  <meta charset="UTF-8">
+  <title>RICK BLOG - Home</title>
+  <link rel="stylesheet" href="css/homepage.css">
+</head>
+
+<body>
+
+ <header class="main-header header-container flex-between">
+  <div class="header-logo flex-align pointer" onclick="window.location.href='/index.html'">
+    <img src="assets/img/Chip.png" alt="Logo">
+    <span class="text-bold">RIKKEI_EDU_BLOG</span>
+  </div>
+
+  <div class="header-search flex-grow flex-center">
+    <input type="text" id="articleSearch" class="search-input input-style" placeholder="Search for articles">
+  </div>
+
+  <div class="header-account relative-pos">
+    <img src="assets/img/avtuser/Avatar.png" alt="User" class="header-avatar circle-border pointer" id="avatarBtn">
+    
+    <div class="header-dropdown menu-box shadow-effect hide" id="dropdownMenu">
+      <div class="menu-user-info flex-align">
+        <img src="assets/img/avtuser/Avatar.png" alt="User" class="small-avatar circle-border">
+        <div class="user-details stack-col">
+          <p class="user-name text-bold">Rikkei</p>
+          <p class="user-email text-muted">rikkei@gmail.com</p>
+        </div>
+      </div>
+      <hr class="menu-divider">
+      <ul class="menu-list no-list-style">
+        <li><a href="#" class="menu-link item-hover" id="viewProfileBtn">View profile</a></li>
+        <li>
+            <label for="avatarUploadInput" class="menu-link item-hover" style="cursor: pointer; width: 100%; display: block; margin:0;">Update profile picture</label>
+            <input type="file" id="avatarUploadInput" accept="image/*" style="display: none;">
+        </li>
+        <li><a href="#" class="menu-link item-hover" id="changePasswordBtn">Change password</a></li>
+        <hr class="menu-divider">
+        <li><a href="/pages/login.html" class="menu-link item-hover logout-red">Log out</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+  <main>
+    <main class="container">
+      <section class="recent-posts">
+        <h2>Recent blog posts</h2>
+        <div id="recent-grid" class="recent-grid">
+          <div id="recentPostLarge" class="post-large">
+            <!-- Dynamic Large Post Content -->
+          </div>
+
+          <div id="recentPostsSidebar" class="post-sidebar">
+            <!-- Dynamic Sidebar Content -->
+          </div>
+        </div>
+      </section>
+
+      <section class="all-posts">
+        <div class="section-header">
+          <h2 class="active">All blog posts</h2>
+          <h2><a style="font-weight: bold; text-decoration: none; color: #667085;" href="pages/myhomepage.html">All my posts</a></h2>
+        </div>
+
+        <div class="categories">
+          <!-- Dynamically populated or manually defined -->
+          <span class="active">Daily Journal</span>
+          <span>Work & Career</span>
+          <span>Personal Thoughts</span>
+          <span>Emotions & Feelings</span>
+        </div>
+
+        <div id="allPostsGrid" class="posts-grid">
+          <!-- Dynamic All Posts Content -->
+        </div>
+
+        <div class="pagination">
+          <button id="prevPage" class="nav-link" style="border:none; background:none; cursor:pointer;">← Previous</button>
+          <div id="paginationNumbers" class="pages">
+            <!-- Dynamic 1, 2, 3... -->
+          </div>
+          <button id="nextPage" class="nav-link" style="border:none; background:none; cursor:pointer;">Next →</button>
+        </div>
+      </section>
+    </main>
+  </main>
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-col logo">
+        <h2>MY BLOG</h2>
+      </div>
+
+      <div class="footer-col">
+        <h4>About</h4>
+        <h5>Rareblocks</h5>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          Nullam dictum aliquet accumsan porta lectus ridiculus in mattis.
+          Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li>About</li>
+          <li>Features</li>
+          <li>Works</li>
+          <li>Career</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li>Customer Support</li>
+          <li>Delivery Details</li>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li>Free eBooks</li>
+          <li>Development Tutorial</li>
+          <li>How to - Blog</li>
+          <li>Youtube Playlist</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-social">
+      <img src="assets/img/Social.png" alt="">
+    </div>
+  </footer>
+    <!-- Detail Modal -->
+    <div id="modal-detail" class="modal-detail-overlay" onclick="closeDetailModal()">
+        <div class="modal-detail-box" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close-btn" onclick="closeDetailModal()">❌</button>
+            
+            <div class="article-detail">
+                <div class="user-avatar">
+                    <img id="detailAvatar" src="assets/img/Avatar (1).png" alt="Author">
+                    <div class="vertical-line"></div>
+                </div>
+
+                <div class="article-content-box">
+                    <h1 id="detailTitle" class="article-title">Post Title</h1>
+                    <p id="detailText" class="article-text">
+                        Post content goes here...
+                    </p>
+                    <div class="article-actions">
+                        <span>15 Like <img src="assets/img/Iconlike.png" alt=""></span>
+                        <span>6 Replies <img src="assets/img/Iconcom.png" alt=""></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comments-section">
+                <div id="commentsList" style="max-height: 250px; overflow-y: auto; padding-right: 10px;">
+                    <!-- Dynamic comments -->
+                </div>
+
+                <div class="add-comment-box" style="margin-top: 15px; display: flex; gap: 10px;">
+                    <input type="text" id="newCommentText" placeholder="Viết bình luận..." style="flex:1; padding: 10px; border: 1px solid #ccc; outline: none;">
+                    <button id="postCommentBtn" style="padding: 10px 20px; border: none; background: #007bff; color: #fff; cursor: pointer; font-weight: bold;">Gửi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="js/homepage.js"></script>
+    <script src="js/checklog.js"></script>
+</body>
+
+</html>

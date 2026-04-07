@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <script src="../js/checklog.js"></script>
+    <meta charset="UTF-8">
+    <title>Admin - Entries Manager</title>
+    <link rel="stylesheet" href="../css/entries_manager.css">
+</head>
+
+<body>
+
+    <div class="header">
+
+        <img src="../assets/img/Mail.png" alt="">
+        <img src="../assets/img/Bell.png" alt="">
+        <img src="../assets/img/Ellipse 6.png" alt="">
+
+
+
+    </div>
+    <main>
+        <section class="ss1">
+            <div>
+                <a href="../pages/user_manager.html">🧑‍💻 Manage Users</a>
+        <a href="../pages/entries_manager.html">📔 Manage Entries</a>
+        <a href="../pages/article_manager.html">📖 Manage Article</a>
+                <a>🚪 Log out</a>
+            </div>
+        </section>
+        <section class="ss2">
+            <div class="fun">
+                <div class="pp">
+
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search for articles">
+                </div>
+            </div>
+
+            <div class="size">
+                <div class="manage-categories-container">
+                    <h2 class="main-title">📂 Manage Categories</h2>
+                    <div class="category-form">
+                        <label for="category-name">Category Name:</label>
+                        <input type="text" id="categoryNameInput" placeholder="Enter category name">
+                        <button id="addCategoryBtn" class="btn-add">Add Category</button>
+                    </div>
+
+                    <h3 class="list-title">📋 Category List</h3>
+                    <table class="category-table">
+                        <thead>
+                            <tr>
+                                <th class="col-id">#</th>
+                                <th class="col-name">Category Name</th>
+                                <th class="col-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div style="width: 1000px;  "></div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="../js/entries_manager.js"></script>
+</body>
+
+</html>

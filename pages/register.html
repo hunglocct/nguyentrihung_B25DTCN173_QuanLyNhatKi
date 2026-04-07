@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+
+<body>
+
+
+    <div class="left">
+        <h1>Welcome to the website</h1>
+        <p>RIKKEI EDUCATION</p>
+    </div>
+
+    <div class="container">
+        <form>
+            <div class="row">
+                <div>
+                    <input type="text" id="firstName">
+                    <label>First name</label>
+                    <div id="firstNameError" class="error-message"></div>
+                </div>
+                <div>
+                    <input type="text" id="lastName">
+                    <label>Last name</label>
+                    <div id="lastNameError" class="error-message"></div>
+                </div>
+            </div>
+
+            <input type="email" id="email">
+            <label>Email address</label>
+            <div id="emailError" class="error-message"></div>
+
+            <input type="password" id="password" placeholder="PASS">
+            <label>Password</label>
+            <div id="passwordError" class="error-message"></div>
+
+            <input type="password" id="confirmPassword">
+            <label>Confirm Password</label>
+            <div id="confirmPasswordError" class="error-message"></div>
+            <br>
+            <button type="button" id="registerBtn">Sign up</button>
+
+            <p style="margin-top:10px;">
+                <b>Already have an account?</b>
+                <a href="./login.html">login</a>
+            </p>
+            <div id="toast" class="toast"></div>
+        </form>
+    </div>
+    <script src="/js/register.js"></script>
+</body>
+
+</html>

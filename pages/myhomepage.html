@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <script src="../js/checklog.js"></script>
+    <meta charset="UTF-8">
+    <title>RICK BLOG - My Posts</title>
+    <link rel="stylesheet" href="../css/myhomepage.css">
+</head>
+
+<body>
+
+    <header class="main-header header-container flex-between">
+  <div class="header-logo flex-align pointer" onclick="window.location.href='/index.html'">
+    <img src="/assets/img/Chip.png" alt="Logo">
+    <span class="text-bold">RIKKEI_EDU_BLOG</span>
+  </div>
+
+  <div class="header-search flex-grow flex-center">
+    <input type="text" id="articleSearch" class="search-input input-style" placeholder="Search for articles">
+  </div>
+
+  <div class="header-account relative-pos">
+    <img src="/assets/img/avtuser/Avatar.png" alt="User" class="header-avatar circle-border pointer" id="avatarBtn">
+    
+    <div class="header-dropdown menu-box shadow-effect hide" id="dropdownMenu">
+      <div class="menu-user-info flex-align">
+        <img src="/assets/img/avtuser/Avatar.png" alt="User" class="small-avatar circle-border">
+        <div class="user-details stack-col">
+          <p class="user-name text-bold">Rikkei</p>
+          <p class="user-email text-muted">rikkei@gmail.com</p>
+        </div>
+      </div>
+      <hr class="menu-divider">
+      <ul class="menu-list no-list-style">
+        <li><a href="#" class="menu-link item-hover" id="viewProfileBtn">View profile</a></li>
+        <li>
+            <label for="avatarUploadInput" class="menu-link item-hover" style="cursor: pointer; width: 100%; display: block; margin:0;">Update profile picture</label>
+            <input type="file" id="avatarUploadInput" accept="image/*" style="display: none;">
+        </li>
+        <li><a href="#" class="menu-link item-hover" id="changePasswordBtn">Change password</a></li>
+        <hr class="menu-divider">
+        <li><a href="/pages/login.html" class="menu-link item-hover logout-red">Log out</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+    <main>
+        <main class="container">
+            <div class="add-article-header">
+                <button id="addArticleBtn" class="add-btn" style="background:none; border:none; cursor:pointer;">ADD NEW ARTICLE</button>
+            </div>
+
+            <div id="myPostsGrid" class="posts-grid">
+                <!-- Dynamic Content -->
+            </div>
+
+            <div class="pagination">
+                <button id="prevPage" class="nav-link" style="border:none; background:none; cursor:pointer;">← Previous</button>
+                <div id="paginationNumbers" class="pages">
+                    <!-- Dynamic Numbers -->
+                </div>
+                <button id="nextPage" class="nav-link" style="border:none; background:none; cursor:pointer;">Next →</button>
+            </div>
+        </main>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-col logo">
+                <h2>MY BLOG</h2>
+            </div>
+
+            <div class="footer-col">
+                <h4>About</h4>
+                <h5>Rareblocks</h5>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Nullam dictum aliquet accumsan porta lectus ridiculus in mattis.
+                    Netus sodales in volutpat ullamcorper amet adipiscing fermentum.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li>About</li>
+                    <li>Features</li>
+                    <li>Works</li>
+                    <li>Career</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li>Customer Support</li>
+                    <li>Delivery Details</li>
+                    <li>Terms & Conditions</li>
+                    <li>Privacy Policy</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li>Free eBooks</li>
+                    <li>Development Tutorial</li>
+                    <li>How to - Blog</li>
+                    <li>Youtube Playlist</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-social">
+            <img src="../assets/img/Social.png" alt="">
+        </div>
+    </footer>
+    <div id="modal-add" class="modal-add" onclick="nonadd()">
+        <div class="box" onclick="event.stopPropagation()">
+            <h2 id="modalTitle">📖 Add New Article</h2>
+
+            <form class="form-row">
+                <label>Title:</label>
+                <input type="text" id="addarTitle" placeholder="Enter title">
+
+                <label>Article Categories:</label>
+                <select id="addarCategory" style="background-color: #EFEFEF; width: 100%; border: none; border-radius: 5px; margin-top: 10px; padding: 10px;">
+                    <option value="">-- Select Category --</option>
+                </select>
+
+                <label>Mood:</label>
+                <select id="addarMood" style="background-color: #EFEFEF;">
+                    <option>😆 Happy</option>
+                    <option>😊 Happy</option>
+                    <option>🥹 Sad</option>
+                    <option>😘 Angry</option>
+                    <option>🥲 Surprised</option>
+                </select>
+
+                <label>Content:</label>
+                <textarea id="addarContent" placeholder="Write your content..."></textarea>
+
+                <label>Status:</label>
+                <div class="status">
+                    <input type="radio" name="st" id="statusPublic" value="Public" checked> public
+                    <input type="radio" name="st" id="statusPrivate" value="Private"> private
+                </div>
+
+                <div class="upload" style="border: 2px dashed #ccc; padding: 20px; text-align: center; border-radius: 10px;">
+                    <input type="file" id="file" style="display:none;">
+                    <label for="file" style="cursor:pointer;">
+                        <span class="icon"><img src="../assets/img/Iconup.png" alt=""></span>
+                        <p>Browse and choose the files you want to upload</p>
+                    </label>
+                </div>
+
+                <button type="button" id="addarSubmit" style="background:green; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer; margin-top:10px;">Add</button>
+                <button type="button" class="closee" onclick="nonadd()" style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:20px; cursor:pointer;">❌</button>
+            </form>
+        </div>
+    </div>
+    <!-- Detail Modal -->
+    <div id="modal-detail" class="modal-add" onclick="closeDetailModal()">
+        <div class="box detail-box" onclick="event.stopPropagation()">
+            <button type="button" class="closee" onclick="closeDetailModal()">❌</button>
+            
+            <div class="article-detail">
+                <div class="user-avatar">
+                    <img id="detailAvatar" src="../assets/img/Avatar (1).png" alt="Author">
+                    <div class="vertical-line"></div>
+                </div>
+
+                <div class="article-content-box">
+                    <h1 id="detailTitle" class="article-title">A Productive Day at Work</h1>
+                    <p id="detailText" class="article-text">
+                        Today was a really productive day at work...
+                    </p>
+                    <div class="article-actions">
+                        <span>15 Like <img src="../assets/img/Iconlike.png" alt=""></span>
+                        <span>6 Replies <img src="../assets/img/Iconcom.png" alt=""></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comments-section">
+                <div id="commentsList" style="max-height: 250px; overflow-y: auto; padding-right: 10px;">
+                    <!-- Dynamic comments -->
+                </div>
+
+                <div class="add-comment-box" style="margin-top: 15px; display: flex; gap: 10px;">
+                    <input type="text" id="newCommentText" placeholder="Viết bình luận..." style="flex:1; padding: 10px; border: 1px solid #ccc; outline: none;">
+                    <button id="postCommentBtn" style="padding: 10px 20px; border: none; background: #007bff; color: #fff; cursor: pointer; font-weight: bold;">Gửi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/myhomepage.js"></script>
+</body>
+
+</html>

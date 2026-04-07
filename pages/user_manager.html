@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <script src="../js/checklog.js"></script>
+  <meta charset="UTF-8">
+  <title>Admin - User Manager</title>
+  <link rel="stylesheet" href="../css/adminuser.css">
+</head>
+
+<body>
+
+  <div class="header">
+
+    <img src="../assets/img/Mail.png" alt="">
+    <img src="../assets/img/Bell.png" alt="">
+    <img src="../assets/img/Ellipse 6.png" alt="">
+
+
+
+  </div>
+  <main>
+    <section class="ss1">
+      <div>
+        <a href="../pages/user_manager.html">🧑‍💻 Manage Users</a>
+        <a href="../pages/entries_manager.html">📔 Manage Entries</a>
+        <a href="../pages/article_manager.html">📖 Manage Article</a>
+        <a href="../pages/login.html">🚪 Log out</a>
+      </div>
+    </section>
+    <section class="ss2">
+      <div class="fun">
+        <div class="pp">
+          <span>Team members </span><div style="text-align: center;" id="userCount">0 Users</div>
+        </div>
+        <div class="search-box">
+          <input type="text" id="userSearch" placeholder="Search for articles">
+        </div>
+      </div>
+      <div class="table-container">
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th class="col-name">Name <span class="sort-icon">↓</span></th>
+        <th class="col-status">Status <span class="sort-icon">↓</span></th>
+        <th class="col-email">Email address</th>
+        <th class="col-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody id="userTableBody">
+      <!-- Dynamic content -->
+    </tbody>
+  </table>
+</div>
+<div class="pagination-footer">
+  <button class="btn-p-nav" id="prevPageUser">← Previous</button>
+  <div class="p-numbers" id="paginationNumbersUser">
+    <!-- Dynamic content -->
+  </div>
+  <button class="btn-p-nav" id="nextPageUser">Next →</button>
+</div>
+    </section>
+  </main>
+
+  <script src="../js/user_manager.js"></script>
+</body>
+
+</html>

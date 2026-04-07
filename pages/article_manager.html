@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <script src="../js/checklog.js"></script>
+  <meta charset="UTF-8">
+  <title>Admin - Article Manager</title>
+  <link rel="stylesheet" href="../css/article_manager.css">
+</head>
+
+<body>
+
+  <div class="header">
+    <img src="../assets/img/Mail.png" alt="">
+    <img src="../assets/img/Bell.png" alt="">
+    <img src="../assets/img/Ellipse 6.png" alt="">
+  </div>
+  <main>
+    <section class="ss1">
+      <div>
+        <a href="../pages/user_manager.html">🧑‍💻 Manage Users</a>
+        <a href="../pages/entries_manager.html">📔 Manage Entries</a>
+        <a href="../pages/article_manager.html">📖 Manage Article</a>
+        <a>🚪 Log out</a>
+      </div>
+    </section>
+    <section class="ss2">
+      <div class="fun">
+        <div class="pp"></div>
+        <div class="search-box">
+          <input type="text" id="articleSearch" placeholder="Search for articles">
+        </div>
+      </div>
+      <div class="article-manager-container">
+        <div class="article-header">
+          <button id="addArticleBtn" class="btn-add-new" >Thêm mới bài viết</button>
+          <h2 class="title-page">Quản lý bài viết</h2>
+        </div>
+
+        <div class="table-responsive">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Ảnh</th>
+                <th>Tiêu đề</th>
+                <th>Chủ đề</th>
+                <th>Nội dung</th>
+                <th>Trạng thái</th>
+                <th>Chỉnh sửa trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="articleTableBody">
+              <!-- Dynamic content -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="pagination-footer">
+        <button id="prevPage" class="btn-p-nav">← Previous</button>
+        <div id="paginationNumbers" class="p-numbers">
+          <!-- Will be filled by articles_manager.js (1, 2, 3, ..., 10) -->
+        </div>
+        <button id="nextPage" class="btn-p-nav">Next →</button>
+
+      </div>
+    </section>
+    <div id="modal-add" class="modal-add" onclick="nonadd()">
+  <div class="box" onclick="event.stopPropagation()">
+        <h2 id="modalTitle">📖 Add New Article</h2>
+
+        <form class="form-row">
+
+          <label>Title:</label>
+          <input type="text" id="addarTitle" placeholder="Enter title">
+
+          <label>Article Categories:</label>
+          <select id="addarCategory"
+            style="background-color: #EFEFEF; width: 100%; border: none; border-radius: 5px; margin-top: 10px; padding: 10px;">
+            <option value="">-- Select Category --</option>
+          </select>
+
+          <label>Mood:</label>
+          <select id="addarMood" style="background-color: #EFEFEF;">
+            <option>😆 Happy</option>
+            <option>🥹 Sad</option>
+            <option>😘 Angry</option>
+            <option>🥲 Surprised</option>
+          </select>
+
+          <label>Content:</label>
+          <textarea id="addarContent" placeholder="Write your content..."></textarea>
+
+          <label>Status:</label>
+          <div class="status">
+            <input type="radio" name="st" id="statusPublic" value="Public" checked> public
+            <input type="radio" name="st" id="statusPrivate" value="Private"> private
+          </div>
+
+          <div class="upload">
+            <input type="file" id="file">
+            <label for="file">
+              <span class="icon"><img src="../assets/img/Iconup.png" alt=""></span>
+              <p>Browse and choose the files you want to upload from your computer</p>
+            </label>
+          </div>
+
+          <button type="button" id="addarSubmit">Add</button>
+          <button class="closee" style="" onclick="nonadd()">❌</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/article_manager.js"></script>
+</body>
+
+</html>

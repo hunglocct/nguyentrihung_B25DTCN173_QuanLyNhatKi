@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url(/assets/img/register\ \(2\).png);
+    background-position: center ;
+    background-size: cover;
+    color: white;
+}
+
+
+.left {
+    width: 40%;
+    text-align: center;
+
+}
+
+.left h1 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    padding-bottom: 90px;
+}
+
+.left p {
+    opacity: 0.7;
+}
+
+
+.container {
+    width: 25%;
+    background: #ececec;
+    padding: 25px;
+    border-radius: 8px;
+    color: black;
+    height: 50%;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+label {
+    font-size: 14px;
+
+}
+
+button {
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+a {
+    color: red;
+    text-decoration: none;
+}
+
+.error-message {
+    color: red;
+    font-size: 11px;
+    display: inline-block;
+    margin-left: 10px;
+    height: auto;
+}
+
+.input-error {
+    border: 1px solid red !important;
+}
+.toast {
+    visibility: hidden;
+    min-width: 500px;
+    height: 40px;
+    background: #a724a0;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    
+    right: 35%;
+    left: 35%;
+    border-radius: 5px;
+    top: 30px;
+}
+
+.toast.show {
+    visibility: visible;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+    <div class="body">
+        <div class="left">
+            <img src="/assets/img/draw2.webp.png" alt="">
+        </div>
+
+        <div class="container">
+            <form>
+                <div class="row">
+
+                    <span>Sign in with</span>
+                    <div>
+                        <img src="/assets/img/fb.png" alt="">
+                        <img src="/assets/img/tw.png" alt="">
+                        <img src="/assets/img/in.png" alt="">
+                    </div>
+                </div>
+                <span>OR</span>
+                <input type="gmail" id="email" placeholder="abc@gmail.com">
+                <label>Email address</label>
+                <div id="emailError" class="error-message"></div>
+
+                <input type="password" id="password">
+                <label>Password</label>
+                <div id="passwordError" class="error-message"></div>
+
+
+                <br>
+                <button type="button" id="loginBtn">Login</button>
+
+                <p style="margin-top:10px;">
+                    <b>Don't have an account?</b>
+                    <a href="./register.html">Register</a>
+                </p>
+            </form>
+            <div id="toast" class="toast"></div>
+        </div>
+
+    </div>
+
+    <footer>
+
+        <p>Copyright © 2025. All rights reserved.</p>
+
+        <div>
+            <img src="/assets/img/fb.png" alt="">
+            <img src="/assets/img/tw.png" alt="">
+            <img class="gg" src="/assets/img/Link.png" alt="">
+            <img src="/assets/img/in.png" alt="">
+        </div>
+    </footer>
+    <script src="/js/login.js"></script>
+</body>
+
+</html>
